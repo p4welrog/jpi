@@ -373,12 +373,70 @@ table.data tr.cur td { background: var(--warn-soft); }
 .set4 .t { margin-right: 4px; }
 #er-list { max-height: 640px; overflow: auto; }
 .seg.seg-sm button { padding: 3px 10px; font-size: 0.85rem; white-space: nowrap; font-family: var(--font-code); }
+
+/* Leks – maskotka kursu (robot z wykładów); stan: atrybut data-stan na svg.leks */
+/* stany: spoczynek | skanowanie | sukces | blad | zdziwienie; bez ruchu przy prefers-reduced-motion */
+.leks { display: block; overflow: visible; }
+.leks .m, .leks .tasma, .leks .skan, .leks .tylko-anim { display: none; }
+.leks[data-stan=spoczynek] .s-spoczynek, .leks[data-stan=skanowanie] .s-skanowanie,
+.leks[data-stan=sukces] .s-sukces, .leks[data-stan=blad] .s-blad,
+.leks[data-stan=zdziwienie] .s-zdziwienie { display: inline; }
+.leks[data-stan=skanowanie] .tasma, .leks[data-stan=skanowanie] .skan { display: inline; }
+.leks[data-stan=skanowanie] .bnf { display: none; }
+/* wersja nieruchoma (prefers-reduced-motion): kadr ze środka animacji */
+.leks .tasma { transform: translateX(-84px); }
+.leks .skan { transform: translateY(48px); }
+.leks .oczy { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .leks:not(.bez-ruchu) .cialo { animation: lx-oddech 3.2s ease-in-out infinite; transform-origin: 0px 125px; }
+  .leks:not(.bez-ruchu) .s-spoczynek .oczy { animation: lx-mrug 4.6s infinite; }
+  .leks:not(.bez-ruchu) .s-spoczynek .swiatlo { animation: lx-puls 2.4s ease-in-out infinite; }
+
+  .leks[data-stan=skanowanie]:not(.bez-ruchu) .skan { animation: lx-skan 1.5s linear infinite; }
+  .leks[data-stan=skanowanie]:not(.bez-ruchu) .tasma { animation: lx-tasma 7s linear infinite; }
+  .leks[data-stan=skanowanie]:not(.bez-ruchu) .s-skanowanie .oczy { animation: lx-patrz 1.5s ease-in-out infinite; }
+  .leks[data-stan=skanowanie]:not(.bez-ruchu) .s-skanowanie .swiatlo { animation: lx-migaj .5s steps(2, jump-none) infinite; }
+
+  .leks[data-stan=sukces]:not(.bez-ruchu) .cialo { animation: lx-skok .75s cubic-bezier(.3,.7,.4,1) 1, lx-oddech 3.2s ease-in-out .75s infinite; }
+  .leks[data-stan=sukces]:not(.bez-ruchu) .kciuk { animation: lx-kciuk .45s ease-in-out .2s 2; transform-origin: 95px 55px; }
+  .leks[data-stan=sukces]:not(.bez-ruchu) .tylko-anim { display: inline; opacity: 0; animation: lx-blysk 1.1s ease-out .15s 1; }
+
+  .leks[data-stan=blad]:not(.bez-ruchu) .glowa { animation: lx-nie .7s ease-in-out 1; }
+  .leks[data-stan=blad]:not(.bez-ruchu) .palec { animation: lx-palec .35s ease-in-out .1s 4 alternate; transform-origin: 95px 30px; }
+  .leks[data-stan=blad]:not(.bez-ruchu) .s-blad .iskry { animation: lx-migaj .9s steps(2, jump-none) infinite; }
+
+  .leks[data-stan=zdziwienie]:not(.bez-ruchu) .cialo { animation: lx-podskok .45s ease-out 1, lx-oddech 3.2s ease-in-out .45s infinite; }
+  .leks[data-stan=zdziwienie]:not(.bez-ruchu) .s-zdziwienie .iskry { animation: lx-iskry .5s ease-out 1; transform-box: fill-box; transform-origin: center bottom; }
+}
+@keyframes lx-oddech { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes lx-mrug { 0%,90%,97%,100% { transform: scaleY(1); } 93.5% { transform: scaleY(.08); } }
+@keyframes lx-puls { 0%,100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes lx-migaj { 0% { opacity: 1; } 100% { opacity: .25; } }
+@keyframes lx-skan { from { transform: translateY(0); } to { transform: translateY(96px); } }
+@keyframes lx-tasma { from { transform: translateX(0); } to { transform: translateX(-560px); } }
+@keyframes lx-patrz { 0%,100% { transform: translateX(-7px); } 50% { transform: translateX(7px); } }
+@keyframes lx-skok { 0% { transform: translateY(0) scale(1,1); } 15% { transform: translateY(0) scale(1.06,.92); }
+  45% { transform: translateY(-26px) scale(.97,1.04); } 72% { transform: translateY(0) scale(1.04,.95); } 100% { transform: translateY(0) scale(1,1); } }
+@keyframes lx-kciuk { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-12deg); } }
+@keyframes lx-blysk { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lx-nie { 0%,100% { transform: rotate(0); } 15% { transform: rotate(-7deg); } 35% { transform: rotate(6deg); }
+  55% { transform: rotate(-4deg); } 75% { transform: rotate(2deg); } }
+@keyframes lx-palec { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@keyframes lx-podskok { 0% { transform: translateY(0); } 35% { transform: translateY(-14px); } 100% { transform: translateY(0); } }
+@keyframes lx-iskry { 0% { transform: scale(.4); opacity: 0; } 60% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+.leks-slot { display: inline-block; flex: none; line-height: 0; }
+.brand .leks-slot { width: 44px; align-self: center; margin-right: -6px; }
+#pr-leks { width: 58px; margin-left: auto; }
+#qz-leks { width: 52px; }
+.qz-bar { position: sticky; top: 8px; z-index: 2; }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="brand">
+      <span class="leks-slot" id="hd-leks"></span>
       <h1>Laboratorium gramatyk</h1>
       <p>Języki programowania · wykłady 8–11 · gramatyki, diagramy składni, analizatory, translator RBNF i kompilator PL/0</p>
       <button class="btn theme-btn" id="theme-btn" type="button">Motyw: automatyczny</button>
@@ -544,6 +602,7 @@ table.data tr.cur td { background: var(--warn-soft); }
           <button class="btn primary" id="pr-step">Następny krok</button>
           <button class="btn" id="pr-all">Do końca</button>
           <button class="btn" id="pr-reset">Od nowa</button>
+          <span class="leks-slot" id="pr-leks"></span>
         </div>
       </div>
       <div id="pr-msg"></div>
@@ -926,14 +985,15 @@ table.data tr.cur td { background: var(--warn-soft); }
     <span class="ref">wykłady 8–11</span>
     <p>Kliknij odpowiedź — od razu zobaczysz, czy jest poprawna, i krótkie wyjaśnienie.</p>
   </div>
-  <div class="card row" style="justify-content:space-between">
-    <span class="score" id="qz-score"></span>
+  <div class="card row qz-bar" style="justify-content:space-between">
+    <span class="row" style="gap:12px"><span class="leks-slot" id="qz-leks"></span><span class="score" id="qz-score"></span></span>
     <button class="btn" id="qz-reset">Zacznij od nowa</button>
   </div>
   <div class="quiz" id="qz-list"></div>
 </section>
 
 </main>
+<template id="leks-tpl"><svg class="leks" data-stan="spoczynek" viewBox="-130 -180 260 315" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="LXP-twarz"><rect x="-68" y="-80" width="136" height="70" rx="14" fill="#000"/></clipPath><clipPath id="LXP-panel"><rect x="-38" y="36" width="76" height="42" rx="6" fill="#000"/></clipPath><linearGradient id="LXP-wiazka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a030" stop-opacity="0"/><stop offset=".85" stop-color="#e0a030" stop-opacity=".55"/><stop offset="1" stop-color="#e0a030" stop-opacity=".95"/></linearGradient></defs><g class="cien"><ellipse cx="0" cy="127" rx="70" ry="5" fill="#1c2430" opacity=".12"/></g><g class="cialo"><g class="kola"><circle cx="-38" cy="108" r="17" fill="#5f6b7a" stroke="#163755" stroke-width="3.82"/><circle cx="-38" cy="108" r="6" fill="#fff"/><circle cx="38" cy="108" r="17" fill="#5f6b7a" stroke="#163755" stroke-width="3.82"/><circle cx="38" cy="108" r="6" fill="#fff"/></g><g class="m s-spoczynek s-skanowanie ramiona"><polyline points="-55,45 -85,80" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-88" cy="86" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/><polyline points="55,45 85,80" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="88" cy="86" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/></g><g class="m s-sukces ramiona"><polyline points="-55,45 -85,80" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-88" cy="86" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/><g class="kciuk"><polyline points="55,45 95,55 105,20" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="105" cy="15" r="11" fill="#7995af" stroke="#163755" stroke-width="3.82"/><polyline points="105,6 105,-10" fill="none" stroke="#163755" stroke-width="7.64" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="m s-zdziwienie ramiona"><polyline points="-55,45 -95,15 -100,-20" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-100" cy="-27" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/><polyline points="55,45 95,15 100,-20" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="100" cy="-27" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/></g><g class="m s-blad ramiona"><polyline points="-55,45 -85,80" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-88" cy="86" r="9" fill="#7995af" stroke="#163755" stroke-width="3.82"/><g class="palec"><polyline points="55,45 95,30 105,-15" fill="none" stroke="#163755" stroke-width="8.41" stroke-linecap="round" stroke-linejoin="round"/><circle cx="105" cy="-20" r="10" fill="#7995af" stroke="#163755" stroke-width="3.82"/><polyline points="105,-27 105,-50" fill="none" stroke="#163755" stroke-width="7.64" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect x="-60" y="12" width="120" height="86" rx="14" fill="#4c7194" stroke="#163755" stroke-width="3.82"/><rect x="-38" y="36" width="76" height="42" rx="6" fill="#eaf3fb" stroke="#163755" stroke-width="2.67"/><text class="bnf" x="0" y="57" text-anchor="middle" dominant-baseline="central" font-family="'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace" font-size="26.75" font-weight="700" fill="#2e7d4f">::=</text><g clip-path="url(#LXP-panel)"><text class="tasma" x="42" y="57" dominant-baseline="central" font-family="'JetBrains Mono','IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace" font-size="22.93" font-weight="700" fill="#2e7d4f" xml:space="preserve">id  :=  num  +  id  ;  while  (  id  &lt;  num  )  {</text></g><rect x="-14" y="0" width="28" height="14" rx="0" fill="#5f6b7a"/><g class="glowa"><polyline points="0,-92 0,-122" fill="none" stroke="#163755" stroke-width="5.35" stroke-linecap="round" stroke-linejoin="round"/><g class="m s-spoczynek s-skanowanie antena"><g class="swiatlo"><circle cx="0" cy="-130" r="11" fill="#e0a030" stroke="#a87824" stroke-width="3.06"/></g></g><g class="m s-sukces antena"><g class="swiatlo"><circle cx="0" cy="-130" r="11" fill="#2e7d4f" stroke="#235e3b" stroke-width="3.06"/></g><g class="iskry tylko-anim" style="color:#2e7d4f"><polyline points="14.72,-138.5 23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="0,-147 0,-157.2" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-14.72,-138.5 -23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="m s-zdziwienie antena"><g class="swiatlo"><circle cx="0" cy="-130" r="11" fill="#e0a030" stroke="#a87824" stroke-width="3.06"/></g><g class="iskry" style="color:#e0a030"><polyline points="14.72,-138.5 23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="0,-147 0,-157.2" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-14.72,-138.5 -23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="m s-blad antena"><g class="swiatlo"><circle cx="0" cy="-130" r="11" fill="#c0392b" stroke="#902b20" stroke-width="3.06"/></g><g class="iskry" style="color:#c0392b"><polyline points="14.72,-138.5 23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="0,-147 0,-157.2" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-14.72,-138.5 -23.56,-143.6" fill="none" stroke="currentColor" stroke-width="4.59" stroke-linecap="round" stroke-linejoin="round"/></g></g><rect x="-97" y="-62" width="12" height="32" rx="4" fill="#5f6b7a" stroke="#163755" stroke-width="3.82"/><rect x="85" y="-62" width="12" height="32" rx="4" fill="#5f6b7a" stroke="#163755" stroke-width="3.82"/><rect x="-85" y="-94" width="170" height="96" rx="22" fill="#1f4e79" stroke="#163755" stroke-width="3.82"/><rect x="-68" y="-80" width="136" height="70" rx="14" fill="#eaf3fb"/><g clip-path="url(#LXP-twarz)"><rect class="skan" x="-68" y="-96" width="136" height="16" fill="url(#LXP-wiazka)"/></g><g class="m s-spoczynek s-skanowanie twarz"><g class="oczy"><circle cx="-30" cy="-50" r="8.5" fill="#1c2430"/><circle cx="-27.02" cy="-52.97" r="2.55" fill="#fff"/><circle cx="30" cy="-50" r="8.5" fill="#1c2430"/><circle cx="32.98" cy="-52.97" r="2.55" fill="#fff"/></g><path d="M10.4,-29.9 A11.05,11.05 0 0 1 -10.37,-29.9" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round"/></g><g class="m s-sukces twarz"><g class="oczy"><path d="M-21.5,-47.45 A8.5,8.5 0 0 0 -38.5,-47.45" fill="none" stroke="#1c2430" stroke-width="6.11" stroke-linecap="round"/><path d="M38.5,-47.45 A8.5,8.5 0 0 0 21.5,-47.45" fill="none" stroke="#1c2430" stroke-width="6.11" stroke-linecap="round"/></g><path d="M13,-30.55 A13,13 0 0 1 -13,-30.55" fill="#e3a6a0" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round"/><circle cx="-50" cy="-30" r="6" fill="#eab9b5"/><circle cx="50" cy="-30" r="6" fill="#eab9b5"/></g><g class="m s-zdziwienie twarz"><path d="M-18,-72.2 A12.6,12.6 0 0 0 -41.68,-72.2" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round"/><path d="M42,-72.2 A12.6,12.6 0 0 0 18.32,-72.2" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round"/><g class="oczy"><circle cx="-30" cy="-50" r="12.32" fill="#fff" stroke="#1c2430" stroke-width="3.82"/><circle cx="-30" cy="-50" r="5.95" fill="#1c2430"/><circle cx="-27.88" cy="-52.55" r="1.87" fill="#fff"/><circle cx="30" cy="-50" r="12.32" fill="#fff" stroke="#1c2430" stroke-width="3.82"/><circle cx="30" cy="-50" r="5.95" fill="#1c2430"/><circle cx="32.12" cy="-52.55" r="1.87" fill="#fff"/></g><ellipse cx="0" cy="-24.05" rx="5.46" ry="7.15" fill="#1c2430"/></g><g class="m s-blad twarz"><polyline points="-18,-63.8 -42,-69.8" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round" stroke-linejoin="round"/><polyline points="18,-63.8 42,-69.8" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round" stroke-linejoin="round"/><g class="oczy"><circle cx="-30" cy="-50" r="8.5" fill="#1c2430"/><circle cx="-27.02" cy="-52.97" r="2.55" fill="#fff"/><circle cx="30" cy="-50" r="8.5" fill="#1c2430"/><circle cx="32.98" cy="-52.97" r="2.55" fill="#fff"/></g><polyline points="-10.4,-26 10.4,-26" fill="none" stroke="#1c2430" stroke-width="5.73" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg></template>
 <footer class="foot">
   <div class="wrap">
     <p><b>Języki programowania</b> · Uniwersytet SWPS · semestr zimowy 2026/27 · ćwiczenia do wykładów 8–11. Materiały: dr inż. Paweł Róg.</p>
@@ -943,7 +1003,7 @@ table.data tr.cur td { background: var(--warn-soft); }
       <a href="https://people.inf.ethz.ch/wirth/CompilerConstruction/index.html">N. Wirth, <i>Compiler Construction</i></a> ·
       <a href="https://craftinginterpreters.com/">R. Nystrom, <i>Crafting Interpreters</i></a> ·
       <a href="https://github.com/p4welrog/jpi">kod źródłowy tej strony</a></p>
-    <p>Wybrana zakładka, motyw, programy PL/0 i odpowiedzi w quizie zapisują się tylko w tej przeglądarce (localStorage). Wersja z 27.11.2026.</p>
+    <p>Wybrana zakładka, motyw, programy PL/0 i odpowiedzi w quizie zapisują się tylko w tej przeglądarce (localStorage). Wersja z 28.11.2026.</p>
   </div>
 </footer>
 <script>
@@ -2753,6 +2813,20 @@ function setHTML(set, added) {
 }
 function msg(kind, html) { return `<div class="msg ${kind}">${html}</div>`; }
 
+// ---------- Leks (maskotka kursu) ----------
+// Jedna kopia SVG w <template>; każda instancja dostaje własny prefiks id (clipPath, gradient).
+const LEKS = {};
+["hd", "pr", "qz"].forEach(k => {
+  const slot = $(k + "-leks");
+  if (slot) { slot.innerHTML = $("leks-tpl").innerHTML.replaceAll("LXP", "lx-" + k); LEKS[k] = slot.firstElementChild; }
+});
+// Ustawia stan; animacje jednorazowe (sukces, blad) odtwarza od nowa tylko przy zmianie stanu albo z odNowa = true
+function leksStan(k, stan, odNowa) {
+  const s = LEKS[k];
+  if (!s || (s.getAttribute("data-stan") === stan && !odNowa)) return;
+  s.removeAttribute("data-stan"); void s.getBoundingClientRect(); s.setAttribute("data-stan", stan);
+}
+
 // ---------- Drzewa ----------
 function renderTree(root, opts = {}) {
   const LH = opts.levelH || 56, GAP = opts.gap || 12, TOP = 18, PADX = 8, BH = 26;
@@ -3121,7 +3195,7 @@ let openInParser = null;
 
   function compute() {
     const pg = parseBNF($("pr-g").value);
-    if (pg.errors.length) { $("pr-msg").innerHTML = msg("err", pg.errors.map(esc).join("<br>")); return false; }
+    if (pg.errors.length) { $("pr-msg").innerHTML = msg("err", pg.errors.map(esc).join("<br>")); leksStan("pr", "blad", true); return false; }
     g = pg;
     const toks = tokenizeInput(g, $("pr-in").value);
     res = mode === "ll1" ? parseLL1(g, analyze(g), toks) : parseBacktrack(g, toks);
@@ -3133,7 +3207,7 @@ let openInParser = null;
       $("pr-step").disabled = false; $("pr-all").disabled = false;
       $("pr-trace").innerHTML = '<p class="hint">Naciśnij „Następny krok”, aby rozpocząć rozbiór.</p>';
       $("pr-stats").innerHTML = ""; $("pr-tree").innerHTML = '<p class="hint">Drzewo pojawi się po zakończeniu rozbioru.</p>';
-      $("pr-msg").innerHTML = ""; return;
+      $("pr-msg").innerHTML = ""; leksStan("pr", "spoczynek"); return;
     }
     const sp = joinable(g) ? " " : "";
     const rows = res.rows.slice(0, shown);
@@ -3156,12 +3230,14 @@ let openInParser = null;
       if (mode === "ll1" && res.conflicts) m += msg("warn", "Wystąpił konflikt: gramatyka nie spełnia reguł LL(1), więc decyzja na podstawie jednego symbolu bywa błędna. Spróbuj trybu z powrotami albo sprawdź gramatykę w zakładce 3.");
       if (mode === "bt" && res.ok) m += msg("info", `Parser z powrotami cofał się ${odmienHTML(res.backtracks, "raz", "razy", "razy")}. Rozbiór LL(1) nigdy się nie cofa.`);
       $("pr-msg").innerHTML = m;
+      leksStan("pr", res.ok ? "sukces" : "blad");
       $("pr-tree").innerHTML = res.ok || mode === "ll1"
         ? renderTree(res.tree, { label: "drzewo wyprowadzenia", levelH: 48 }) + (res.ok ? "" : '<p class="hint" style="margin-top:6px">Drzewo w chwili błędu.</p>')
         : '<p class="hint">Nie znaleziono wyprowadzenia.</p>';
     } else {
       $("pr-msg").innerHTML = "";
       $("pr-tree").innerHTML = '<p class="hint">Drzewo pojawi się po zakończeniu rozbioru.</p>';
+      leksStan("pr", "skanowanie");
     }
   }
   $("pr-step").addEventListener("click", () => { if (!res && !compute()) return; shown = Math.min(shown + 1, res.rows.length); render(); });
@@ -3496,11 +3572,12 @@ digit       = ? 0–9 ? ;`,
     }).join("");
     $("qz-list").querySelectorAll(".opts button").forEach(b => b.addEventListener("click", () => {
       answers[b.dataset.q] = +b.dataset.o; store.set("lab-quiz", JSON.stringify(answers)); render();
+      leksStan("qz", Q[b.dataset.q].a === +b.dataset.o ? "sukces" : "blad", true);
     }));
     const done = Object.keys(answers).length, good = Object.entries(answers).filter(([i, a]) => Q[i].a === a).length;
     $("qz-score").textContent = `Poprawne: ${good} / ${Q.length} · udzielone odpowiedzi: ${done}`;
   }
-  $("qz-reset").addEventListener("click", () => { answers = {}; store.set("lab-quiz", "{}"); render(); });
+  $("qz-reset").addEventListener("click", () => { answers = {}; store.set("lab-quiz", "{}"); render(); leksStan("qz", "spoczynek"); });
   render();
 })();
 
